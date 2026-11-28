@@ -3,6 +3,7 @@ from lxml import html,etree
 import json,copy
 P=Path(__file__).parent; D=P/'docs'; C=P/'content'
 language_names=json.loads((C/'language-names.json').read_text(encoding='utf-8'))
+theme_labels=json.loads((C/'theme-labels.json').read_text(encoding='utf-8'))
 names=json.loads((C/'app-names.json').read_text(encoding='utf-8'))
 ui=json.loads((C/'ui.json').read_text(encoding='utf-8')); terms=json.loads((C/'terms.json').read_text(encoding='utf-8'))
 keys=['native','brand','eyebrow','hero','intro','fine','artLabel','artText','bottom','nextVerse','manifesto','manifestoSub','experienceLabel','experienceTitle','experienceSub','privacyLabel','privacyTitle','galleryLabel','galleryTitle','gallerySub','scroll','faqLabel','closingLabel','closingTitle','language','close','prev','next','enlarge','home','writing','collections','covers','export','stats','lock','settings','contact','draft','updated','back']
@@ -65,11 +66,17 @@ def footer(lang,t):
    etree.SubElement(svg,'rect',x='3',y='5',width='18',height='14',rx='2');etree.SubElement(svg,'path',d='m3 6 9 7 9-7')
   label=etree.SubElement(a,'span');label.text=title
   if url.startswith('https:'):a.set('target','_blank');a.set('rel','noopener noreferrer')
+ label=etree.SubElement(el,'label',{'class':'theme-control','hidden':'hidden'})
+ label.text, light, dark, christmas = theme_labels[lang]
+ select=etree.SubElement(label,'select',id='theme-select',**{'data-christmas':christmas})
+ for value,caption in [('light',light),('dark',dark)]:
+  etree.SubElement(select,'option',value=value).text=caption
  s=etree.SubElement(el,'span');s.text=t['footer.rights'];return el
 
 def common(root,lang,t,kind='landing'):
  root.set('lang',lang);root.set('dir','rtl' if lang=='ar' else 'ltr');u=U[lang]
  head=root.find('head');
+ head.find('link[@rel="stylesheet"]').addprevious(etree.Element('script',src='/theme.js'))
  head.append(etree.Comment(' DO NOT REMOVE THIS TAGS'))
  for token in ['Uz_2xZmj4eRsIGz32dD3gQFCJSBnB3cIXKuSc_0gP8I','1PDc-eL9C9IMY2hQkHI3f17UTA2OM1Es9PY1jmA8l8w']:
   etree.SubElement(head,'meta',name='google-site-verification',content=token)

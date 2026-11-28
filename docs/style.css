@@ -22,3 +22,112 @@ html[lang='ar']{--serif:Tahoma,Arial,sans-serif;--sans:Tahoma,Arial,sans-serif}h
 @media(max-width:700px){header{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:10px}header .brand{flex-shrink:0}header>a.button{margin-inline-start:0;justify-self:end;min-width:0;max-width:100%;overflow-wrap:anywhere}.language-control{min-width:0}html[lang='ja'] .hero h1,html[lang='ko'] .hero h1{font-size:50px}}
 @media(max-width:370px){header{gap:7px}header .brand{font-size:25px;gap:6px}header .brand img{width:30px;height:30px}}
 html[lang='ar'] em{font-style:normal}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #191e1b;
+  --panel: #242b26;
+  --ink: #f1ede1;
+  --muted: #c0c6b9;
+  --green: #afd2b5;
+  --gold: #d9b97e;
+  --line: #49554b;
+}
+:root[data-theme='christmas'] {
+  color-scheme: dark;
+  --paper: #102e27;
+  --panel: #193c32;
+  --ink: #fff4de;
+  --green: #f4d397;
+  --muted: #ccdbcd;
+  --gold: #e5ba75;
+  --line: #b7a27366;
+}
+[data-theme='dark'] .book-section {background:#263c30;color:var(--ink)}
+[data-theme='dark'] .button,
+[data-theme='dark'] .button.small:hover,
+[data-theme='dark'] .skip-link {background:var(--green);color:var(--paper)}
+[data-theme='dark'] .button:hover {background:#c3dfc9}
+[data-theme='dark'] .button.small {background:transparent;color:var(--green)}
+[data-theme='dark'] .plan {background:var(--panel)}
+[data-theme='dark'] .premium-plan {background:#30352c}
+[data-theme='dark'] .create-card {border-color:var(--line)}
+[data-theme='dark'] .legal-page a {color:var(--gold)}
+[data-theme='dark'] ::selection {color:#191e1b}
+[data-theme='christmas'] body {
+  background-image: radial-gradient(ellipse at 76% 12rem,#356049 0,transparent 43rem);
+}
+@media screen {
+  [data-theme='christmas'] body::before,
+  [data-theme='christmas'] body::after {
+    content:"";position:fixed;inset:calc(-1 * var(--snow-step)) 0 0;
+    z-index:2;pointer-events:none;
+    background-size:var(--snow-width) var(--snow-step);
+  }
+  [data-theme='christmas'] body::before {
+    --snow-width:243px;--snow-step:226px;
+    background-image:radial-gradient(circle at 12% 24%,#fff9 1px,transparent 1.7px),
+      radial-gradient(circle at 73% 67%,#fff7 1.3px,transparent 2px),
+      radial-gradient(circle at 41% 91%,#fff8 .8px,transparent 1.4px);
+  }
+  [data-theme='christmas'] body::after {
+    --snow-width:319px;--snow-step:287px;
+    background-image:radial-gradient(circle at 36% 47%,#fffafaad 1.8px,transparent 3px),
+      radial-gradient(circle at 87% 9%,#fffafab8 1.4px,transparent 2.4px);
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-theme='christmas'] body::before {animation:snowfall 11s linear infinite}
+  [data-theme='christmas'] body::after {animation:snowfall 6s linear -3s infinite}
+}
+@keyframes snowfall {
+  from {transform:translateY(0)}
+  to {transform:translateY(var(--snow-step))}
+}
+[data-theme='christmas'] header {
+  background:#102e27;border-top:3px solid #bf985a;border-bottom-color:var(--line);
+}
+[data-theme='christmas'] .hero {
+  position:relative;isolation:isolate;
+}
+[data-theme='christmas'] .hero::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle,#f7e9ba99 1px,transparent 1.6px),
+    radial-gradient(circle,#f7e9ba61 .8px,transparent 1.4px);
+  background-size:91px 107px,137px 79px;background-position:13px 24px,7px 43px;
+  mask-image:linear-gradient(115deg,transparent 12%,#0006 48%,black 85%);
+}
+[data-theme='christmas'] .hero-art {position:relative}
+[data-theme='christmas'] .hero-art .poster-link {
+  border:5px solid #18352a;outline:1px solid #cfac68;outline-offset:3px;
+  box-shadow:0 16px 50px #031a14a6;
+}
+[data-theme='christmas'] .hero-art::before,
+[data-theme='christmas'] .hero-art::after {
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  width:clamp(100px,12vw,166px);aspect-ratio:200/148;
+  background:url('/assets/christmas-sprig.svg') center/contain no-repeat;
+}
+[data-theme='christmas'] .hero-art::before {top:-22px;left:-23px}
+[data-theme='christmas'] .hero-art::after {bottom:-4px;right:-22px;transform:rotate(180deg) scale(.85)}
+[data-theme='christmas'] .hero h1 em {color:#f5cd89}
+[data-theme='christmas'] .status-dot {
+  width:14px;height:18px;background:var(--gold);border-radius:0;
+  clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%);
+}
+[data-theme='christmas'] .button,
+[data-theme='christmas'] .skip-link {background:#872d42;color:#fff5e5;border-color:#c47c76}
+[data-theme='christmas'] .button:hover {background:#a03950;color:#fff5e5}
+[data-theme='christmas'] .book-section,
+[data-theme='christmas'] footer {background:#502332;color:var(--ink)}
+[data-theme='christmas'] .plan {background:#18382e}
+[data-theme='christmas'] .premium-plan {background:#452732;border-color:#bf985a}
+[data-theme='christmas'] .create-card {border-color:var(--line)}
+[data-theme='christmas'] .legal-page a {color:var(--gold)}
+[data-theme='christmas'] ::selection {background:#efcc89;color:#193127}
+.theme-control {font-size:13px;color:var(--muted)}
+.theme-control select {
+  margin-inline-start:.6em;padding:8px;border:1px solid var(--line);
+  border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;
+}
+.theme-control select:focus-visible {outline:2px solid var(--gold);outline-offset:3px}

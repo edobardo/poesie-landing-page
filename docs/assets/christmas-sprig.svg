@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148" fill="none">
+  <defs>
+    <g id="fir" stroke-linecap="round">
+      <path d="M0 0Q39 -4 84 -32" stroke="#c7a369" stroke-width="2"/>
+      <path d="M7 -1l12 -19M13 -2l15 -23M21 -4l16 -25M29 -7l17 -25M38 -11l18 -24M47 -15l17 -23M56 -19l16 -21M65 -23l14 -17M73 -27l11 -12" stroke="#83aa87" stroke-width="2.4"/>
+      <path d="M7 -1l20 8M15 -3l23 7M24 -5l23 5M32 -8l23 4M41 -12l23 3M49 -16l22 2M59 -20l20 1M68 -25l17 -1" stroke="#b3c3a0" stroke-width="2"/>
+    </g>
+    <radialGradient id="berry" cx=".35" cy=".28" r=".8">
+      <stop stop-color="#f68a79"/><stop offset=".38" stop-color="#cd4146"/><stop offset="1" stop-color="#721d31"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(48 36)">
+    <use href="#fir" transform="rotate(9) scale(1.5 1.05)"/>
+    <use href="#fir" transform="rotate(48) scale(1.22 1)"/>
+    <use href="#fir" transform="rotate(92) scale(1.2 .95)"/>
+    <path d="M0 0Q-14 8 -24 25M0 0Q-8 12 -9 27" stroke="#bd9c6b" stroke-width="2"/>
+    <g fill="url(#berry)" stroke="#602335">
+      <circle cx="-23" cy="23" r="8"/><circle cx="-9" cy="26" r="9"/><circle cx="-17" cy="36" r="8"/>
+    </g>
+  </g>
+  <g fill="#f5d292">
+    <path d="M139 68q0 9 7 10-7 1-7 10-1-9-8-10 7-1 8-10ZM32 101q0 7 5 8-5 1-5 8-1-7-6-8 5-1 6-8Z"/>
+    <circle cx="151" cy="66" r="1.8"/><circle cx="22" cy="92" r="1.4"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "it": ["Tema", "Chiaro", "Scuro", "Natale"],
+  "en": ["Theme", "Light", "Dark", "Christmas"],
+  "de": ["Design", "Hell", "Dunkel", "Weihnachten"],
+  "es": ["Tema", "Claro", "Oscuro", "Navidad"],
+  "fr": ["Thème", "Clair", "Sombre", "Noël"],
+  "pt": ["Tema", "Claro", "Escuro", "Natal"],
+  "ru": ["Тема", "Светлая", "Тёмная", "Рождество"],
+  "ar": ["المظهر", "فاتح", "داكن", "عيد الميلاد"],
+  "ja": ["テーマ", "ライト", "ダーク", "クリスマス"],
+  "ko": ["테마", "라이트", "다크", "크리스마스"],
+  "zh": ["主题", "浅色", "深色", "圣诞节"]
+}
