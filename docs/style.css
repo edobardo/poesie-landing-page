@@ -125,7 +125,13 @@ html[lang='ar'] em{font-style:normal}
 [data-theme='christmas'] .create-card {border-color:var(--line)}
 [data-theme='christmas'] .legal-page a {color:var(--gold)}
 [data-theme='christmas'] ::selection {background:#efcc89;color:#193127}
-.theme-control {font-size:13px;color:var(--muted)}
+header {flex-wrap:wrap}
+.header-controls {display:flex;align-items:center;gap:12px}
+.theme-control {font-size:13px;color:var(--muted);white-space:nowrap}
+@media(max-width:700px) {
+  header {grid-template-columns:max-content minmax(0,1fr)}
+  .header-controls {grid-column:1/-1;justify-content:flex-end}
+}
 .theme-control select {
   margin-inline-start:.6em;padding:8px;border:1px solid var(--line);
   border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;

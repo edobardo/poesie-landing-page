@@ -66,12 +66,15 @@ def footer(lang,t):
    etree.SubElement(svg,'rect',x='3',y='5',width='18',height='14',rx='2');etree.SubElement(svg,'path',d='m3 6 9 7 9-7')
   label=etree.SubElement(a,'span');label.text=title
   if url.startswith('https:'):a.set('target','_blank');a.set('rel','noopener noreferrer')
- label=etree.SubElement(el,'label',{'class':'theme-control','hidden':'hidden'})
+ s=etree.SubElement(el,'span');s.text=t['footer.rights'];return el
+
+def theme_select(lang):
+ label=etree.Element('label',{'class':'theme-control','hidden':'hidden'})
  label.text, light, dark, christmas = theme_labels[lang]
  select=etree.SubElement(label,'select',id='theme-select',**{'data-christmas':christmas})
  for value,caption in [('light',light),('dark',dark)]:
   etree.SubElement(select,'option',value=value).text=caption
- s=etree.SubElement(el,'span');s.text=t['footer.rights'];return el
+ return label
 
 def common(root,lang,t,kind='landing'):
  root.set('lang',lang);root.set('dir','rtl' if lang=='ar' else 'ltr');u=U[lang]
@@ -95,7 +98,10 @@ def common(root,lang,t,kind='landing'):
    if val=='assets/logo.png':val='assets/appicon.webp'
    if val.startswith('assets/') or val in ['style.css','app.js']:el.set(attr,'/'+val)
  for a in root.xpath('//a[contains(@href,"play.google.com")]'):a.set('href','https://play.google.com/store/apps/details?id=com.edobardo.poesie&hl='+lang)
- header=root.find('.//header');header.append(language_select(lang,kind))
+ header=root.find('.//header')
+ controls=etree.SubElement(header,'div',{'class':'header-controls'})
+ controls.append(theme_select(lang))
+ controls.append(language_select(lang,kind))
  for a in header.xpath('.//a[starts-with(@href,"#")]'):
   if kind!='landing':a.set('href',landing_path(lang)+a.get('href'))
  old=root.find('.//footer');old.getparent().replace(old,footer(lang,t))
@@ -186,7 +192,7 @@ for lang in ui:
     for kind in ['privacy', 'terms']:
         legal = html.document_fromstring('<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title><link rel="icon" href="/assets/appicon.webp"><link rel="stylesheet" href="/style.css"></head><body><main class="legal-page" id="main"></main><footer></footer></body></html>')
         header = copy.deepcopy(root.find('.//header'))
-        header.remove(header.find('.//div[@class="language-control"]'))
+        header.remove(header.find('div[@class="header-controls"]'))
         legal.find('body').insert(0, header)
         main = legal.find('.//main')
         a = etree.SubElement(main, 'a', {'class': 'legal-back', 'href': landing_path(lang)})
