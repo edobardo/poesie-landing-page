@@ -25,13 +25,13 @@ def text(el,s):
 def language_select(lang,kind='landing'):
  u=U[lang];box=etree.Element('div',{'class':'language-control'})
  sel=etree.SubElement(box,'select',{'id':'language-select','aria-label':u['language'],'hidden':'hidden'})
- picker=etree.SubElement(box,'details',{'class':'language-picker'})
+ picker=etree.SubElement(box,'details',{'class':'header-picker language-picker'})
  summary=etree.SubElement(picker,'summary',{'aria-label':u['language']+': '+language_names[lang][lang]})
  etree.SubElement(summary,'img',src=f'/assets/flags/{lang}.png',alt='',width='22',height='16')
  code_label=etree.SubElement(summary,'span',{'class':'language-code'});code_label.text='US' if lang=='en' else lang.upper()
- native=etree.SubElement(summary,'span',{'class':'language-name'});native.text=language_names[lang][lang]
- chevron=etree.SubElement(summary,'span',{'class':'language-chevron','aria-hidden':'true'});chevron.text='⌄'
- menu=etree.SubElement(picker,'div',{'class':'language-options','aria-label':u['language']})
+ native=etree.SubElement(summary,'span',{'class':'picker-name'});native.text=language_names[lang][lang]
+ chevron=etree.SubElement(summary,'span',{'class':'picker-chevron','aria-hidden':'true'});chevron.text='⌄'
+ menu=etree.SubElement(picker,'div',{'class':'picker-options language-options','aria-label':u['language']})
  for code in ui:
   url=landing_path(code) if kind=='landing' else f'/{kind}/{code}.html'
   op=etree.SubElement(sel,'option',value=url)
@@ -68,13 +68,22 @@ def footer(lang,t):
   if url.startswith('https:'):a.set('target','_blank');a.set('rel','noopener noreferrer')
  s=etree.SubElement(el,'span');s.text=t['footer.rights'];return el
 
-def theme_select(lang):
- label=etree.Element('label',{'class':'theme-control','hidden':'hidden'})
- label.text, light, dark, christmas = theme_labels[lang]
- select=etree.SubElement(label,'select',id='theme-select',**{'data-christmas':christmas})
- for value,caption in [('light',light),('dark',dark)]:
-  etree.SubElement(select,'option',value=value).text=caption
- return label
+def theme_picker(lang):
+    label, light, dark, christmas = theme_labels[lang]
+    picker = etree.Element('details', {'class': 'header-picker theme-picker', 'hidden': 'hidden', 'data-label': label})
+    summary = etree.SubElement(picker, 'summary', {'aria-label': f'{label}: {light}'})
+    etree.SubElement(summary, 'span', {'class': 'theme-icon', 'data-theme-icon': 'light', 'aria-hidden': 'true'})
+    etree.SubElement(summary, 'span', {'class': 'picker-name'}).text = light
+    etree.SubElement(summary, 'span', {'class': 'picker-chevron', 'aria-hidden': 'true'}).text = '⌄'
+    options = etree.SubElement(picker, 'div', {'class': 'picker-options theme-options'})
+    for value, caption in [('light', light), ('dark', dark), ('christmas', christmas)]:
+        button = etree.SubElement(options, 'button', {'type': 'button', 'value': value,
+                                                     'aria-pressed': str(value == 'light').lower()})
+        if value == 'christmas':
+            button.set('hidden', 'hidden')
+        icon = etree.SubElement(button, 'span', {'class': 'theme-icon', 'data-theme-icon': value, 'aria-hidden': 'true'})
+        icon.tail = caption
+    return picker
 
 def common(root,lang,t,kind='landing'):
  root.set('lang',lang);root.set('dir','rtl' if lang=='ar' else 'ltr');u=U[lang]
@@ -100,7 +109,7 @@ def common(root,lang,t,kind='landing'):
  for a in root.xpath('//a[contains(@href,"play.google.com")]'):a.set('href','https://play.google.com/store/apps/details?id=com.edobardo.poesie&hl='+lang)
  header=root.find('.//header')
  controls=etree.SubElement(header,'div',{'class':'header-controls'})
- controls.append(theme_select(lang))
+ controls.append(theme_picker(lang))
  controls.append(language_select(lang,kind))
  for a in header.xpath('.//a[starts-with(@href,"#")]'):
   if kind!='landing':a.set('href',landing_path(lang)+a.get('href'))

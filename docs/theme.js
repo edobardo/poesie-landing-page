@@ -2,6 +2,7 @@
   const key = 'poesie-theme';
   let preference = 'light';
   let picker;
+  let themeOptions;
   let timer;
   let posters = [];
   let closingImage;
@@ -35,10 +36,15 @@
     let theme = preference === 'dark' ? 'dark' : 'light';
     if (december && preference === 'christmas-' + now.getFullYear()) theme = 'christmas';
     if (picker) {
-      const seasonal = picker.querySelector('option[value="christmas"]');
-      if (december && !seasonal) picker.add(new Option(picker.dataset.christmas, 'christmas'));
-      if (!december && seasonal) seasonal.remove();
-      picker.value = theme;
+      for (const option of themeOptions) {
+        option.setAttribute('aria-pressed', String(option.value === theme));
+      }
+      picker.querySelector('button[value="christmas"]').hidden = !december;
+      const activeOption = picker.querySelector('button[aria-pressed="true"]');
+      const summary = picker.querySelector('summary');
+      summary.setAttribute('aria-label', `${picker.dataset.label}: ${activeOption.textContent}`);
+      summary.querySelector('.picker-name').textContent = activeOption.textContent;
+      summary.querySelector('.theme-icon').dataset.themeIcon = theme;
     }
     document.documentElement.dataset.theme = theme;
     updatePosters(theme === 'christmas');
@@ -59,7 +65,8 @@
     if (event.key === key || event.key === null) { readPreference(); applyTheme(); }
   });
   document.addEventListener('DOMContentLoaded', () => {
-    picker = document.getElementById('theme-select');
+    picker = document.querySelector('.theme-picker');
+    themeOptions = picker?.querySelectorAll('button[value]');
     closingImage = document.querySelector('.closing figure img');
     posters = Array.from(document.querySelectorAll('a[data-lightbox]'), link => {
       const image = link.querySelector('img');
@@ -67,11 +74,16 @@
         src: image.getAttribute('src'), srcset: image.getAttribute('srcset')};
     });
     applyTheme();
-    picker.parentElement.hidden = false;
-    picker.addEventListener('change', () => {
-      preference = picker.value === 'christmas' ? 'christmas-' + new Date().getFullYear() : picker.value;
-      try { localStorage.setItem(key, preference); } catch { /* Session-only choice. */ }
-      applyTheme();
-    });
+    if (!picker) return;
+    picker.hidden = false;
+    for (const option of themeOptions) {
+      option.addEventListener('click', () => {
+        preference = option.value === 'christmas' ? 'christmas-' + new Date().getFullYear() : option.value;
+        try { localStorage.setItem(key, preference); } catch { /* Session-only choice. */ }
+        applyTheme();
+        picker.open = false;
+        picker.querySelector('summary').focus();
+      });
+    }
   });
 })();

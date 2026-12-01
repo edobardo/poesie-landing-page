@@ -18,6 +18,21 @@
  picker.querySelectorAll('a[data-lang]').forEach(link=>link.addEventListener('click',()=>{
   if(!link.getAttribute('href').includes('.html')){const url=new URL(link.href);url.hash=location.hash;link.href=url.href}
  }));
- document.addEventListener('click',e=>{if(!picker.contains(e.target))picker.open=false});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picker.open){picker.open=false;picker.querySelector('summary').focus()}});
 })();
+
+const headerPickers = document.querySelectorAll('.header-picker');
+function closeOutsidePickers(event) {
+  for (const picker of headerPickers) {
+    if (picker.open && !picker.contains(event.target)) picker.open = false;
+  }
+}
+document.addEventListener('click', closeOutsidePickers);
+document.addEventListener('focusin', closeOutsidePickers);
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const picker = document.querySelector('.header-picker[open]');
+  if (picker) {
+    picker.open = false;
+    picker.querySelector('summary').focus();
+  }
+});
