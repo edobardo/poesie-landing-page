@@ -8,6 +8,18 @@
   let closingImage;
   let christmasPosters = false;
 
+  function updateAppIcons(christmas) {
+    const standardIcon = '/assets/appicon.webp';
+    const christmasIcon = '/assets/appicon-christmas.webp';
+    const icon = christmas ? christmasIcon : standardIcon;
+    const previousIcon = christmas ? standardIcon : christmasIcon;
+    for (const image of document.querySelectorAll(`img[src="${previousIcon}"]`)) {
+      image.src = icon;
+    }
+    const favicon = document.querySelector(`link[rel="icon"][href="${previousIcon}"]`);
+    if (favicon) favicon.href = icon;
+  }
+
   function updatePosters(christmas) {
     if ((!posters.length && !closingImage) || christmas === christmasPosters) return;
     christmasPosters = christmas;
@@ -47,7 +59,9 @@
       summary.querySelector('.theme-icon').dataset.themeIcon = theme;
     }
     document.documentElement.dataset.theme = theme;
-    updatePosters(theme === 'christmas');
+    const christmas = theme === 'christmas';
+    updateAppIcons(christmas);
+    updatePosters(christmas);
     const browserColor = document.querySelector('meta[name="theme-color"]');
     if (browserColor) {
       browserColor.content = {light: '#f7f1e7', dark: '#191e1b', christmas: '#102e27'}[theme];
